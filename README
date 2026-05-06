@@ -1,0 +1,273 @@
+# Django React JWT SSO
+
+Sistema de autenticação SSO (Single Sign-On) utilizando microserviços com Django REST, React, TypeScript e JWT.
+
+---
+
+# Technologies
+
+- React
+- TypeScript
+- Django
+- Django REST Framework
+- JWT
+- SimpleJWT
+- Axios
+- Microservices Architecture
+
+---
+
+# Architecture
+
+```text
+Frontend React
+       ↓
+Auth Service (App1)
+       ↓
+JWT Authentication
+       ↓
+Microservices (App2)
+```
+
+---
+
+# Features
+
+- User authentication
+- JWT login
+- Refresh token
+- SSO authentication
+- Protected routes
+- Token validation between services
+- Axios interceptors
+- Automatic token refresh
+- Microservices communication
+
+---
+
+# Project Structure
+
+```text
+project/
+
+├── frontend/
+│
+├── app1-auth-service/
+│
+├── app2-service/
+│
+└── README.md
+```
+
+---
+
+# Authentication Flow
+
+```text
+1. User logs in on App1
+2. App1 generates JWT
+3. Frontend stores access token
+4. Frontend sends token to App2
+5. App2 validates JWT
+6. User accesses protected routes
+```
+
+---
+
+# Backend Installation
+
+## Clone repository
+
+```bash
+git clone https://github.com/AnaScassa/Microservices-Sso-System.git
+```
+
+---
+
+# App1
+
+```bash
+cd app1-auth-service
+
+python -m venv venv
+```
+
+### Windows
+
+```bash
+venv\Scripts\activate
+```
+
+### Linux / MacOS
+
+```bash
+source venv/bin/activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Run migrations:
+
+```bash
+python manage.py migrate
+```
+
+Start server:
+
+```bash
+python manage.py runserver 8003
+```
+
+---
+
+# App2
+
+```bash
+cd app2-service
+
+python -m venv venv
+```
+
+### Windows
+
+```bash
+venv\Scripts\activate
+```
+
+### Linux / MacOS
+
+```bash
+source venv/bin/activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Run migrations:
+
+```bash
+python manage.py migrate
+```
+
+Start server:
+
+```bash
+python manage.py runserver 8002
+```
+
+---
+
+# Frontend Installation
+
+```bash
+cd frontend
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run frontend:
+
+```bash
+npm run dev
+```
+
+---
+
+# Endpoints
+
+| Method | Route | Description |
+|---|---|---|
+| POST | `/api/token/` | Login |
+| POST | `/api/token/refresh/` | Refresh token |
+| GET | `/dashboard/` | Protected route |
+
+---
+
+# JWT Authentication Example
+
+## Login Request
+
+```json
+{
+    "username": "admin",
+    "password": "123"
+}
+```
+
+---
+
+# Login Response
+
+```json
+{
+    "access": "jwt_access_token",
+    "refresh": "jwt_refresh_token"
+}
+```
+
+---
+
+# Protected Route Header
+
+```http
+Authorization: Bearer JWT_TOKEN
+```
+
+---
+
+# Frontend Axios Interceptor
+
+```ts
+api.interceptors.request.use((config) => {
+
+    const token = localStorage.getItem("access");
+
+    if (token) {
+        config.headers.Authorization = `Bearer ${token}`;
+    }
+
+    return config;
+});
+```
+
+---
+
+# Security
+
+This project uses:
+
+- JWT Authentication
+- Protected routes
+- Access Token
+- Refresh Token
+- Token validation between microservices
+
+---
+
+# Future Improvements
+
+- Docker support
+- PostgreSQL
+- Redis
+- RabbitMQ
+- RSA JWT keys
+- OAuth2
+- OpenID Connect
+- Keycloak integration
+
+---
+
+# Author
+
+Developed by Ana Scassa.
